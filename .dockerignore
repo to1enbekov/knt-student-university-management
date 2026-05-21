@@ -1,0 +1,9 @@
+target
+logs
+uploads
+.git
+.idea
+.vscode
+*.iml
+*.log
+Final Exam Requirements.docx
