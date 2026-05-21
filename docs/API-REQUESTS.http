@@ -1,0 +1,83 @@
+### Login as admin
+POST http://localhost:8080/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "usernameOrEmail": "admin",
+  "password": "admin1234"
+}
+
+### Register a student user
+POST http://localhost:8080/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "New Student",
+  "username": "newstudent",
+  "email": "newstudent@example.com",
+  "password": "password123",
+  "role": "STUDENT"
+}
+
+### Set token after login
+@token = paste-token-here
+
+### Search courses with pagination, sorting and filtering
+GET http://localhost:8080/api/v1/courses?search=spring&department=Computer%20Science&status=ACTIVE&page=0&size=5&sortBy=title&direction=asc
+Authorization: Bearer {{token}}
+
+### Create teacher
+POST http://localhost:8080/api/v1/teachers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "firstName": "Madina",
+  "lastName": "Aidarova",
+  "email": "madina.teacher@example.com",
+  "department": "Computer Science",
+  "officeNumber": "A-101"
+}
+
+### Create student
+POST http://localhost:8080/api/v1/students
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "firstName": "Ali",
+  "lastName": "Karimov",
+  "email": "ali.karimov@example.com",
+  "groupName": "CS-302",
+  "yearOfStudy": 3,
+  "gpa": 3.65
+}
+
+### Create course
+POST http://localhost:8080/api/v1/courses
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "code": "CS-450",
+  "title": "Advanced Java Backend",
+  "department": "Computer Science",
+  "credits": 5,
+  "description": "Spring Boot, Security, JPA and Docker.",
+  "status": "ACTIVE",
+  "teacherId": 1
+}
+
+### Enroll student into course
+POST http://localhost:8080/api/v1/enrollments
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "studentId": 1,
+  "courseId": 1,
+  "status": "ENROLLED"
+}
+
+### Live coding utility: factorial
+GET http://localhost:8080/api/v1/utility/factorial?number=5
