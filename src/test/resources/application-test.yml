@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:university_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  cache:
+    type: simple
+
+app:
+  jwt:
+    secret: test-secret-key-for-knt-student-final-exam-more-than-32-chars
+    expiration-minutes: 60
+  storage:
+    upload-dir: target/test-uploads
+  cors:
+    allowed-origins: http://localhost:3000
+
+logging:
+  level:
+    com.kntstudent.university: WARN
