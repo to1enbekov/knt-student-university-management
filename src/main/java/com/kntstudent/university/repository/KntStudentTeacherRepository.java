@@ -16,10 +16,10 @@ public interface KntStudentTeacherRepository extends JpaRepository<KntStudentTea
 
     @Query("""
             select t from KntStudentTeacher t
-            where (:search is null or lower(t.firstName) like lower(concat('%', :search, '%'))
-               or lower(t.lastName) like lower(concat('%', :search, '%'))
-               or lower(t.email) like lower(concat('%', :search, '%')))
-              and (:department is null or lower(t.department) = lower(:department))
+            where (:search is null or lower(t.firstName) like lower(concat('%', cast(:search as string), '%'))
+               or lower(t.lastName) like lower(concat('%', cast(:search as string), '%'))
+               or lower(t.email) like lower(concat('%', cast(:search as string), '%')))
+              and (:department is null or lower(t.department) = lower(cast(:department as string)))
             """)
     Page<KntStudentTeacher> search(
             @Param("search") String search,

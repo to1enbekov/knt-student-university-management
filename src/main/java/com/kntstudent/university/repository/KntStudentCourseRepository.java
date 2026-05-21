@@ -19,10 +19,10 @@ public interface KntStudentCourseRepository extends JpaRepository<KntStudentCour
             select c from KntStudentCourse c
             left join c.teacher t
             where c.deleted = false
-              and (:search is null or lower(c.code) like lower(concat('%', :search, '%'))
-                   or lower(c.title) like lower(concat('%', :search, '%'))
-                   or lower(c.description) like lower(concat('%', :search, '%')))
-              and (:department is null or lower(c.department) = lower(:department))
+              and (:search is null or lower(c.code) like lower(concat('%', cast(:search as string), '%'))
+                   or lower(c.title) like lower(concat('%', cast(:search as string), '%'))
+                   or lower(c.description) like lower(concat('%', cast(:search as string), '%')))
+              and (:department is null or lower(c.department) = lower(cast(:department as string)))
               and (:status is null or c.status = :status)
               and (:teacherId is null or t.id = :teacherId)
             """)
