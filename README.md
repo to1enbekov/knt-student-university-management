@@ -1,60 +1,72 @@
-# KntStudent University Management System
+# University Management System API
 
-Final exam Spring Boot backend project. The system manages students, teachers, courses, enrollments, assignments, submissions and uploaded files.
+A production-minded REST backend for managing students, teachers, courses, enrollments, assignments, submissions, and uploaded files.
 
-## Main Requirements Covered
+![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5-6DB33F?logo=springboot&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)
 
-- Layered architecture: controller, service, repository, mapper, DTO.
-- REST endpoints: GET, POST, PUT, DELETE.
-- Path parameters: examples like `GET /api/v1/courses/{id}`.
-- Query parameters: examples like `GET /api/v1/courses?search=spring&department=Computer Science&page=0&size=10&sortBy=title&direction=asc`.
-- PostgreSQL configuration in `application.yml`.
-- DTO classes, manual mapping, validation and global exception handling.
-- Pagination, sorting, searching and filtering on course, student and teacher APIs.
-- Spring Security with registration, login, authorization and JWT Bearer tokens.
-- File upload and download with local storage.
-- Async processes with `@Async` and `CompletableFuture`.
-- Swagger UI / OpenAPI documentation.
-- Request logging, error logging and rolling file logs.
-- Dockerfile with multi-stage build and health check.
-- `docker-compose.yml` with Spring Boot and PostgreSQL.
-- Tests with JUnit, Spring Boot Test, H2 test database and service-level unit tests.
+## Highlights
 
-## How To Run Locally
+- Layered architecture with controllers, services, repositories, DTOs, and mappers
+- JWT authentication and role-based authorization for administrators, teachers, and students
+- PostgreSQL persistence through Spring Data JPA
+- Validation and centralized exception handling
+- Search, filtering, pagination, and sorting
+- File upload and download workflows
+- Asynchronous processing with `CompletableFuture`
+- OpenAPI documentation through Swagger UI
+- Request logging, health checks, and rolling application logs
+- Dockerfile and Docker Compose configuration
+- Unit and integration tests with JUnit, Spring Boot Test, and H2
 
-Run tests:
+## Architecture
 
-```bash
-./mvnw test
+```text
+HTTP client
+    ↓
+REST controllers
+    ↓
+Services + Spring Security
+    ↓
+Repositories / Spring Data JPA
+    ↓
+PostgreSQL
 ```
 
-Run with Docker Compose:
+The API uses DTOs to keep transport models separate from persistence entities. Services own business rules, while repositories contain data-access concerns.
+
+## Quick start
+
+### Docker Compose
 
 ```bash
 docker compose up --build
 ```
 
-Run without Docker after PostgreSQL is available:
+### Local development
+
+Requirements: Java 21 and PostgreSQL.
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-Swagger UI:
+Run the test suite:
 
-```text
-http://localhost:8080/swagger-ui.html
+```bash
+./mvnw test
 ```
 
-Health check:
+After startup:
 
-```text
-http://localhost:8080/actuator/health
-```
+- Swagger UI: `http://localhost:8080/swagger-ui.html`
+- Health check: `http://localhost:8080/actuator/health`
 
-## Demo Users
+## Demo access
 
-The app creates demo users automatically on first startup:
+Development demo users are created automatically on first startup.
 
 | Username | Password | Role |
 | --- | --- | --- |
@@ -62,7 +74,11 @@ The app creates demo users automatically on first startup:
 | `teacher` | `teacher1234` | `TEACHER` |
 | `student` | `student1234` | `STUDENT` |
 
-Login request:
+These credentials are intended for local demonstration only.
+
+## API examples
+
+Authenticate:
 
 ```http
 POST /api/v1/auth/login
@@ -74,15 +90,7 @@ Content-Type: application/json
 }
 ```
 
-Use the returned token:
-
-```http
-Authorization: Bearer <accessToken>
-```
-
-## Important API Examples
-
-Course search with pagination, sorting and filtering:
+Search courses with filtering and pagination:
 
 ```http
 GET /api/v1/courses?search=spring&department=Computer%20Science&status=ACTIVE&page=0&size=5&sortBy=title&direction=asc
@@ -106,42 +114,20 @@ Content-Type: application/json
 }
 ```
 
-Upload a file:
-
-```http
-POST /api/v1/files
-Authorization: Bearer <token>
-Content-Type: multipart/form-data
-
-file=<your-file>
-```
-
-Live coding utility example:
-
-```http
-GET /api/v1/utility/factorial?number=5
-```
-
-## Project Structure
+## Project structure
 
 ```text
 src/main/java/com/kntstudent/university
-  config       - security, async, OpenAPI, properties, demo data
-  controller   - REST controllers
-  dto          - request and response DTO records
-  entity       - JPA entities and enums
-  exception    - custom exceptions and global handler
-  logging      - request logging filter
-  mapper       - manual Entity to DTO mapping
-  repository   - Spring Data JPA repositories
-  security     - JWT service, JWT filter, UserDetailsService
-  service      - business logic
+├── config       security, async, OpenAPI, and application configuration
+├── controller   REST endpoints
+├── dto          request and response contracts
+├── entity       JPA entities and enums
+├── exception    typed exceptions and global handling
+├── logging      request logging
+├── mapper       entity/DTO mapping
+├── repository   Spring Data repositories
+├── security     JWT and user-details infrastructure
+└── service      business logic
 ```
 
-## Defense Tip
-
-Start your project explanation with this sentence:
-
-```text
-This is a Spring Boot University Management System. I used layered architecture: controllers handle HTTP requests, services contain business logic, repositories work with PostgreSQL through Spring Data JPA, DTOs separate API models from entities, and Spring Security protects endpoints with JWT tokens.
-```
+Additional request examples are available in [`docs/API-REQUESTS.http`](docs/API-REQUESTS.http).
