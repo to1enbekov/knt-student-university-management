@@ -22,4 +22,6 @@ jobs:
           java-version: "21"
           cache: maven
       - name: Run tests
-        run: ./mvnw --batch-mode test
+        run: |
+          chmod +x mvnw
+          ./mvnw --batch-mode test
